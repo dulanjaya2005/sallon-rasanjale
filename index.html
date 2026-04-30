@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salon Rasanjale Balangoda – Luxury Beauty & Bridal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #f0d060;
+      --gold-dark: #a88820;
+      --gold-pale: #fdf6dc;
+      --pink: #f7e0e8;
+      --pink-mid: #e8b4c8;
+      --pink-deep: #c9768e;
+      --black: #111010;
+      --charcoal: #1e1c1c;
+      --white: #fdfaf6;
+      --text: #2e2626;
+      --text-light: #6b5f5f;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════ NAVBAR ══════════ */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 0 4%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 80px;
+      background: transparent;
+      transition: background 0.5s, height 0.5s, box-shadow 0.5s;
+    }
+    nav.scrolled {
+      background: rgba(10,8,8,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      height: 68px;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+
+    /* ── Logo ── */
+    .nav-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--black);
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(212,175,55,0.35);
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .nav-logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: #fff; letter-spacing: 0.5px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .nav-logo-text span:last-child {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.58rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    /* ── Links ── */
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+    .nav-links li { position: relative; }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,0.82);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 6px;
+      transition: color 0.3s, background 0.3s;
+      position: relative; display: block;
+    }
+    .nav-links a::before {
+      content: ''; position: absolute; bottom: 4px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 1.5px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transition: width 0.35s ease;
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-links a:hover::before { width: 60%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::before { width: 60%; }
+
+    /* ── Book Button ── */
+    .nav-book {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%) !important;
+      color: #000 !important; font-weight: 700 !important;
+      padding: 10px 24px !important; border-radius: 40px !important;
+      font-size: 0.7rem !important; letter-spacing: 2px !important;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+      transition: transform 0.3s, box-shadow 0.3s !important;
+      margin-left: 12px;
+    }
+    .nav-book:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 28px rgba(212,175,55,0.55) !important; background: rgba(255,255,255,0.06) !important; }
+    .nav-book::before { display: none !important; }
+
+    /* ── Hamburger ── */
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; padding: 4px; }
+    .hamburger span {
+      display: block; width: 26px; height: 1.5px;
+      background: var(--gold); border-radius: 2px;
+      transition: all 0.35s ease;
+      transform-origin: center;
+    }
+    .hamburger span:nth-child(2) { width: 18px; margin-left: 8px; opacity: 0.7; }
+
+    /* ══════════ PAGE SECTIONS ══════════ */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ══════════ HOME – HERO ══════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: var(--charcoal);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.65) 100%),
+        url('https://t3.ftcdn.net/jpg/02/18/06/54/360_F_218065499_qIqGChM5CRvpnHjRwPulMJtWZee6LzR2.jpg') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+      animation: heroZoom 8s ease forwards;
+    }
+    @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom right, rgba(0,0,0,0.55), rgba(212,175,55,0.06));
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 5%;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem; font-style: italic;
+      color: var(--gold); letter-spacing: 4px; text-transform: uppercase;
+      border: 1px solid rgba(212,175,55,0.4); padding: 6px 20px; border-radius: 30px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.15;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      animation: fadeUp 0.9s ease 0.15s both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--pink-mid); letter-spacing: 2px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.45s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); font-weight: 600;
+      padding: 14px 36px; border-radius: 40px;
+      font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 24px rgba(212,175,55,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(212,175,55,0.5); }
+    .btn-outline {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 14px 36px; border-radius: 40px;
+      font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll i { font-size: 1.2rem; color: var(--gold); }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    .hero-divider {
+      position: absolute; bottom: -1px; left: 0; width: 100%;
+      overflow: hidden; line-height: 0;
+    }
+    .hero-divider svg { display: block; width: 100%; height: 70px; }
+
+    /* ══════════ SECTION COMMON ══════════ */
+    section { padding: 100px 8%; }
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem; font-style: italic;
+      color: var(--gold); letter-spacing: 4px; text-transform: uppercase;
+      display: block; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--charcoal);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-desc {
+      font-size: 0.95rem; color: var(--text-light);
+      line-height: 1.8; max-width: 580px;
+    }
+    .gold-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 20px 0;
+    }
+    .gold-line.center { margin: 20px auto; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+
+    /* ══════════ HOME – HIGHLIGHTS ══════════ */
+    .highlights { background: var(--white); }
+    .highlights-header { text-align: center; margin-bottom: 60px; }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+    }
+    .highlight-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      transition: all 0.4s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .highlight-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .highlight-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+    .highlight-card:hover::before { opacity: 1; }
+    .highlight-card i {
+      font-size: 2.2rem; color: var(--gold);
+      margin-bottom: 16px; display: block;
+    }
+    .highlight-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: #fff; font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* ══════════ HOME – OFFER CARD ══════════ */
+    .offer-section {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2a1a1a 100%);
+      padding: 80px 8%;
+      position: relative; overflow: hidden;
+    }
+    .offer-section::before {
+      content: '✦'; position: absolute;
+      font-size: 20rem; color: rgba(212,175,55,0.03);
+      top: -60px; right: -40px; pointer-events: none; line-height: 1;
+    }
+    .offer-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center; gap: 60px;
+      flex-wrap: wrap;
+    }
+    .offer-text { flex: 1; min-width: 260px; }
+    .offer-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .offer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: #fff; margin-bottom: 12px;
+    }
+    .offer-title em { color: var(--gold); font-style: italic; }
+    .offer-list {
+      list-style: none; margin-top: 16px;
+    }
+    .offer-list li {
+      color: rgba(255,255,255,0.8); font-size: 0.88rem;
+      padding: 6px 0; display: flex; align-items: center; gap: 10px;
+    }
+    .offer-list li i { color: var(--gold); font-size: 0.75rem; }
+    .offer-card-box {
+      flex: 0 0 300px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 20px; padding: 36px;
+      text-align: center;
+    }
+    .offer-card-box .free-tag {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; color: var(--gold); line-height: 1;
+      font-style: italic;
+    }
+    .offer-card-box p {
+      color: rgba(255,255,255,0.7); font-size: 0.82rem; margin-top: 8px; line-height: 1.7;
+    }
+    .offer-card-box .offer-items {
+      margin-top: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .offer-item {
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 8px; padding: 8px 16px;
+      color: var(--gold-light); font-size: 0.78rem;
+    }
+
+    /* ══════════ ABOUT PAGE ══════════ */
+    .about-hero {
+      min-height: 42vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.72), rgba(212,175,55,0.1)),
+                  url('https://t3.ftcdn.net/jpg/01/03/32/70/360_F_103327027_Q1xyMUkuBa70u40rViraUHTkDLQS2irJ.jpg') center/cover;
+      display: flex; align-items: flex-end;
+      padding: 0 8% 60px;
+      padding-top: 120px;
+    }
+    .about-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); color: #fff;
+    }
+    .about-hero h1 em { color: var(--gold); font-style: italic; }
+    .about-body { padding: 80px 8%; background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; border-radius: 16px;
+      object-fit: cover; height: 500px;
+      box-shadow: 20px 20px 0 rgba(212,175,55,0.15);
+    }
+    .about-img-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); padding: 20px 24px; border-radius: 12px;
+      text-align: center; font-weight: 700;
+    }
+    .about-img-badge span:first-child { font-size: 1.8rem; font-family: 'Playfair Display', serif; display: block; }
+    .about-img-badge span:last-child { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .about-stats {
+      display: flex; gap: 32px; margin: 36px 0;
+    }
+    .stat { text-align: center; }
+    .stat .num {
+      font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--charcoal); font-weight: 700;
+    }
+    .stat .lbl { font-size: 0.7rem; color: var(--text-light); letter-spacing: 1.5px; text-transform: uppercase; }
+    .about-meta {
+      margin-top: 32px; border-top: 1px solid rgba(212,175,55,0.2);
+      padding-top: 24px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .meta-row { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--text-light); }
+    .meta-row i { color: var(--gold); width: 18px; }
+    .meta-row strong { color: var(--text); }
+
+    /* ══════════ SERVICES PAGE ══════════ */
+    .services-hero {
+      min-height: 38vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.75), rgba(212,175,55,0.12)),
+                  url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1400&q=90') center 30%/cover;
+      display: flex; align-items: flex-end;
+      padding: 0 8% 60px; padding-top: 120px;
+    }
+    .services-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); color: #fff;
+    }
+    .services-hero h1 em { color: var(--gold); font-style: italic; }
+    .services-body { padding: 80px 8%; background: var(--white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; margin-top: 60px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 20px; padding: 0;
+      transition: all 0.4s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card-img {
+      width: 100%; height: 200px; overflow: hidden;
+      border-radius: 20px 20px 0 0;
+    }
+    .service-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-img img { transform: scale(1.06); }
+    .service-card-body { padding: 32px 36px 36px; }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      height: 3px; width: 0;
+      background: linear-gradient(to right, var(--gold), var(--pink-deep));
+      transition: width 0.4s;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(212,175,55,0.12); border-color: var(--gold); }
+    .service-card:hover::after { width: 100%; }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-pale), rgba(212,175,55,0.1));
+      border: 1px solid rgba(212,175,55,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-icon i { font-size: 1.4rem; color: var(--gold-dark); }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      color: var(--charcoal); margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.875rem; color: var(--text-light); line-height: 1.8; }
+
+    /* ══════════ BRIDAL PAGE ══════════ */
+    .bridal-hero {
+      min-height: 42vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.65), rgba(212,175,55,0.12)),
+                  url('https://png.pngtree.com/thumb_back/fh260/background/20230614/pngtree-beautiful-wedding-couple-in-a-big-mirror-image_2909404.jpg') center/cover;
+      display: flex; align-items: flex-end;
+      padding: 0 8% 60px; padding-top: 120px;
+    }
+    .bridal-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); color: #fff;
+    }
+    .bridal-hero h1 em { color: var(--gold); font-style: italic; }
+    .bridal-body { padding: 80px 8%; background: var(--white); }
+    .bridal-pkg {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
+      align-items: start;
+    }
+    .pkg-main {
+      background: var(--charcoal);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 24px; overflow: hidden;
+    }
+    .pkg-header {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      padding: 40px;
+    }
+    .pkg-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--black); font-style: italic;
+    }
+    .pkg-header p { color: rgba(0,0,0,0.6); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+    .pkg-includes { padding: 36px 40px; }
+    .pkg-includes h4 {
+      color: var(--gold); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .pkg-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.85); font-size: 0.88rem;
+    }
+    .pkg-item i { color: var(--gold); font-size: 0.85rem; width: 16px; }
+    .pkg-free-title {
+      padding: 28px 40px 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold); font-style: italic;
+    }
+    .pkg-free-grid { padding: 0 40px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pkg-free-item {
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 10px; padding: 12px 16px;
+      font-size: 0.8rem; color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pkg-free-item i { color: var(--gold); }
+    .pkg-cta { padding: 0 40px 40px; }
+    .pkg-cta a {
+      display: block; text-align: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 16px; border-radius: 12px; text-decoration: none;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .pkg-cta a:hover { opacity: 0.9; transform: translateY(-2px); }
+    .pkg-side { display: flex; flex-direction: column; gap: 24px; }
+    .pkg-img img { width: 100%; border-radius: 20px; height: 280px; object-fit: cover; }
+    .pricing-card {
+      background: #fff; border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 20px; padding: 36px;
+      text-align: center;
+    }
+    .pricing-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--charcoal); }
+    .pricing-card .price {
+      font-family: 'Playfair Display', serif; font-size: 3rem;
+      color: var(--gold); margin: 12px 0;
+      font-style: italic;
+    }
+    .pricing-card .price sup { font-size: 1.4rem; vertical-align: top; margin-top: 12px; display: inline-block; }
+    .pricing-card p { font-size: 0.8rem; color: var(--text-light); }
+    .pricing-card a {
+      display: inline-block; margin-top: 20px;
+      background: var(--charcoal); color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 12px 32px; border-radius: 30px;
+      font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .pricing-card a:hover { background: var(--gold); color: var(--black); }
+    .why-us { margin-top: 80px; }
+    .why-us h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--charcoal); text-align: center; margin-bottom: 48px;
+    }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+    .why-card {
+      text-align: center; padding: 36px 24px;
+      border: 1px solid rgba(212,175,55,0.12); border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .why-card:hover { background: var(--gold-pale); border-color: var(--gold); }
+    .why-card i { font-size: 2rem; color: var(--gold); margin-bottom: 16px; display: block; }
+    .why-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--charcoal); margin-bottom: 8px; }
+    .why-card p { font-size: 0.8rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ══════════ GALLERY PAGE ══════════ */
+    .gallery-hero {
+      min-height: 38vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(212,175,55,0.08)),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=90') center 20%/cover;
+      display: flex; align-items: flex-end;
+      padding: 0 8% 60px; padding-top: 120px;
+    }
+    .gallery-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); color: #fff;
+    }
+    .gallery-hero h1 em { color: var(--gold); font-style: italic; }
+    .gallery-body { padding: 80px 8%; background: var(--white); }
+    .gallery-filters {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 9px 24px; border-radius: 30px;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; border: 1.5px solid rgba(212,175,55,0.3);
+      background: transparent; color: var(--text-light);
+      transition: all 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); border-color: transparent;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 12px;
+      aspect-ratio: 3/4; cursor: pointer;
+    }
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; align-items: flex-end; padding: 24px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      color: #fff; font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; font-style: italic;
+    }
+    .gallery-overlay .cat-tag {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--gold); color: var(--black);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* ══════════ CONTACT PAGE ══════════ */
+    .contact-hero {
+      min-height: 38vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(212,175,55,0.1)),
+                  url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=90') center/cover;
+      display: flex; align-items: flex-end;
+      padding: 0 8% 60px; padding-top: 120px;
+    }
+    .contact-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); color: #fff;
+    }
+    .contact-hero h1 em { color: var(--gold); font-style: italic; }
+    .contact-body { padding: 80px 8%; background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 28px;
+      border: 1px solid rgba(212,175,55,0.15); border-radius: 16px;
+      background: #fff; transition: all 0.3s;
+    }
+    .contact-card:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(212,175,55,0.1); }
+    .contact-card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-card-icon i { font-size: 1.1rem; color: var(--black); }
+    .contact-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 4px; }
+    .contact-card p { font-size: 0.85rem; color: var(--text-light); }
+    .contact-card a { color: var(--text); text-decoration: none; transition: color 0.3s; }
+    .contact-card a:hover { color: var(--gold); }
+    .wa-btn-card {
+      display: flex; align-items: center; gap: 12px;
+      background: #25D366; color: #fff;
+      padding: 14px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+    }
+    .wa-btn-card:hover { background: #1ebe5d; transform: translateY(-3px); }
+    .wa-btn-card i { font-size: 1.3rem; }
+    .map-embed { margin-top: 28px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(212,175,55,0.15); }
+    .map-embed iframe { width: 100%; height: 220px; display: block; border: none; }
+    .contact-form-wrap {
+      background: #fff; border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 24px; padding: 48px;
+    }
+    .contact-form-wrap h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--charcoal); margin-bottom: 8px;
+    }
+    .contact-form-wrap p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 32px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 14px 18px;
+      border: 1.5px solid rgba(212,175,55,0.2); border-radius: 10px;
+      background: var(--white); color: var(--text);
+      font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+      outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+      resize: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    }
+    .form-group textarea { height: 120px; }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 16px; border: none; border-radius: 10px;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.35); }
+    .form-success {
+      display: none; text-align: center; padding: 20px;
+      color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    }
+
+    /* ══════════ SOCIAL ══════════ */
+    .social-links { display: flex; gap: 16px; margin-top: 20px; }
+    .social-link {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid rgba(212,175,55,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-light); font-size: 1rem;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); transform: translateY(-3px); }
+
+    /* ══════════ PHOTO STRIP ══════════ */
+    .photo-strip {
+      display: flex; gap: 0; overflow: hidden; height: 280px;
+    }
+    .strip-img { flex: 1; overflow: hidden; }
+    .strip-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.88);
+    }
+    .strip-img:hover img { transform: scale(1.06); filter: brightness(1); }
+
+    /* ══════════ TESTIMONIALS ══════════ */
+    .testimonials-section { background: var(--gold-pale); padding: 100px 8%; }
+    .testimonials-header { text-align: center; margin-bottom: 60px; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px; max-width: 1100px; margin: 0 auto;
+    }
+    .testi-card {
+      background: #fff; border-radius: 20px;
+      padding: 36px; border: 1px solid rgba(212,175,55,0.2);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(212,175,55,0.15); }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; letter-spacing: 3px; }
+    .testi-card p {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.05rem; color: var(--text); line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { font-size: 2.2rem; color: var(--pink-mid); }
+    .testi-author strong { display: block; font-size: 0.88rem; color: var(--charcoal); font-weight: 600; }
+    .testi-author span { font-size: 0.72rem; color: var(--text-light); letter-spacing: 1px; }
+
+    /* ══════════ FOOTER ══════════ */
+    footer {
+      background: var(--charcoal);
+      padding: 72px 8% 36px;
+      border-top: 1px solid rgba(212,175,55,0.15);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .footer-brand .tagline {
+      font-size: 0.72rem; color: var(--pink-mid);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 320px; }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      text-decoration: none; color: rgba(255,255,255,0.5); font-size: 0.82rem;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-col .phone {
+      color: var(--gold); font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 8px; display: block;
+    }
+    .footer-bottom {
+      padding-top: 24px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom span { color: var(--gold); }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); font-size: 0.85rem;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ══════════ WHATSAPP FLOAT ══════════ */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.4);
+      animation: waPulse 2.5s infinite;
+      transition: transform 0.3s;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    @keyframes waPulse {
+      0% { box-shadow: 0 6px 28px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+      70% { box-shadow: 0 6px 28px rgba(37,211,102,0.4), 0 0 0 16px rgba(37,211,102,0); }
+      100% { box-shadow: 0 6px 28px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* ══════════ MOBILE NAV ══════════ */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(12,10,10,0.98);
+      backdrop-filter: blur(24px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+      transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.77,0,0.175,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu::before {
+      content: '✦'; position: absolute;
+      font-size: 18rem; color: rgba(212,175,55,0.04);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; color: rgba(255,255,255,0.75);
+      text-decoration: none; transition: color 0.3s, transform 0.3s;
+      letter-spacing: 1px; padding: 10px 32px; border-radius: 8px;
+      position: relative;
+    }
+    .mobile-menu a:hover { color: var(--gold); transform: translateX(8px); }
+    .mobile-close {
+      position: absolute; top: 28px; right: 32px;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--gold); cursor: pointer; background: none;
+      transition: background 0.3s;
+    }
+    .mobile-close:hover { background: rgba(212,175,55,0.1); }
+    .mobile-logo {
+      position: absolute; top: 28px; left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--gold); letter-spacing: 1px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .mobile-logo i { font-size: 1.1rem; }
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media (max-width: 900px) {
+      section { padding: 70px 5%; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .bridal-pkg { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .offer-inner { gap: 32px; }
+      .offer-card-box { flex: 0 0 100%; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.wide { grid-column: span 1; aspect-ratio: 3/4; }
+      .pkg-free-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .about-stats { flex-wrap: wrap; }
+      .bridal-hero h1, .contact-hero h1, .gallery-hero h1, .services-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-spa"></i></div>
+    <div class="nav-logo-text">
+      <span>Salon Rasanjale</span>
+      <span>Balangoda · Est. 2020</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a href="#" onclick="showPage('bridal')" id="nav-bridal">Bridal</a></li>
+    <li><a href="#" onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact" class="nav-book">
+      <i class="fas fa-calendar-check" style="margin-right:7px;font-size:0.68rem"></i>Book Now
+    </a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-logo"><i class="fas fa-spa"></i> Salon Rasanjale</div>
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" onclick="showPage('bridal');toggleMenu()">Bridal Packages</a>
+  <a href="#" onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()" style="color:var(--gold)">✦ Book Now ✦</a>
+</div>
+
+<!-- ══════════════════════════ HOME PAGE ══════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Premium Bridal Experience ✦</div>
+      <h1 class="hero-title">Luxury Beauty &<br><em>Bridal Salon</em> Experience</h1>
+      <p class="hero-subtitle">Salon Rasanjale Balangoda</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary" onclick="showPage('contact')">
+          <i class="fas fa-calendar-alt" style="margin-right:8px"></i>Book Now
+        </a>
+        <a href="#" class="btn-outline" onclick="showPage('contact')">
+          <i class="fas fa-phone" style="margin-right:8px"></i>Contact Us
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="hero-divider">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" fill="#fdfaf6">
+        <path d="M0,70 C360,0 1080,0 1440,70 L1440,70 L0,70 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Highlight Services -->
+  <section class="highlights">
+    <div class="highlights-header reveal">
+      <span class="section-label">✦ What We Offer ✦</span>
+      <h2 class="section-title">Signature <em>Beauty</em> Services</h2>
+      <div class="gold-line center"></div>
+      <p class="section-desc" style="margin:0 auto">Indulge in our curated collection of luxury beauty services designed to make your most cherished moments unforgettable.</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card reveal">
+        <i class="fas fa-crown"></i>
+        <h3>Luxury Wedding Saree</h3>
+      </div>
+      <div class="highlight-card reveal">
+        <i class="fas fa-gem"></i>
+        <h3>Jewellery Styling</h3>
+      </div>
+      <div class="highlight-card reveal">
+        <i class="fas fa-spray-can"></i>
+        <h3>Professional Airbrush Makeup</h3>
+      </div>
+      <div class="highlight-card reveal">
+        <i class="fas fa-star"></i>
+        <h3>HD Liquid Makeup</h3>
+      </div>
+      <div class="highlight-card reveal">
+        <i class="fas fa-cut"></i>
+        <h3>Bridal Hairstyle</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Section -->
+  <section class="offer-section">
+    <div class="offer-inner reveal">
+      <div class="offer-text">
+        <div class="offer-badge">✦ Exclusive Offer ✦</div>
+        <h2 class="offer-title">Luxury <em>Bridal</em> Package</h2>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.88rem; line-height:1.8">
+          Experience the pinnacle of bridal beauty with our all-inclusive luxury package — crafted to make your wedding day absolutely perfect.
+        </p>
+        <ul class="offer-list">
+          <li><i class="fas fa-check-circle"></i> Luxury Wedding Saree Draping</li>
+          <li><i class="fas fa-check-circle"></i> Premium Jewellery Styling</li>
+          <li><i class="fas fa-check-circle"></i> Professional Airbrush Makeup</li>
+          <li><i class="fas fa-check-circle"></i> Elegant Bridal Hairstyle</li>
+        </ul>
+        <div style="margin-top:28px">
+          <a href="#" class="btn-primary" onclick="showPage('bridal')">View Full Package</a>
+        </div>
+      </div>
+      <div class="offer-card-box">
+        <div class="free-tag">Free!</div>
+        <p>Complimentary gifts included with your bridal package</p>
+        <div class="offer-items">
+          <div class="offer-item"><i class="fas fa-star" style="color:var(--gold);margin-right:8px"></i> Gold Facial</div>
+          <div class="offer-item"><i class="fas fa-sparkles" style="color:var(--gold);margin-right:8px;font-size:0.75rem"></i> Cleanup</div>
+          <div class="offer-item"><i class="fas fa-tint" style="color:var(--gold);margin-right:8px"></i> Hydra Treatment</div>
+          <div class="offer-item"><i class="fas fa-user-tie" style="color:var(--gold);margin-right:8px"></i> Normal Dressing for 01</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Strip -->
+  <div class="photo-strip">
+    <div class="strip-img"><img src="https://t3.ftcdn.net/jpg/02/18/06/54/360_F_218065499_qIqGChM5CRvpnHjRwPulMJtWZee6LzR2.jpg" alt="Bridal"/></div>
+    <div class="strip-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=90" alt="Makeup"/></div>
+    <div class="strip-img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=85" alt="Hair"/></div>
+    <div class="strip-img"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&q=85" alt="Saree"/></div>
+    <div class="strip-img"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500&q=85" alt="Jewellery"/></div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="testimonials-header reveal">
+      <span class="section-label">✦ Bride Stories ✦</span>
+      <h2 class="section-title">Words from Our <em>Brides</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"The team at Salon Rasanjale made my wedding day absolutely magical. The airbrush makeup lasted the entire day and I felt like royalty!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><i class="fas fa-user-circle"></i></div>
+          <div><strong>Dilani S.</strong><span>Wedding Bride · Balangoda</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"The saree draping was flawless and the jewellery styling was beyond beautiful. Every detail was handled with so much love and care."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><i class="fas fa-user-circle"></i></div>
+          <div><strong>Kavindi P.</strong><span>Bridal Package · 2024</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"I travelled from Colombo especially for Salon Rasanjale. The HD liquid makeup was breathtaking and the gold facial left my skin glowing for weeks."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><i class="fas fa-user-circle"></i></div>
+          <div><strong>Nimesha R.</strong><span>Luxury Package · 2025</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer for home -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon located in the heart of Balangoda. Serving brides and beauty lovers since 2020.</p>
+        <div class="social-links" style="margin-top:20px">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('bridal')">Bridal Packages</a></li>
+          <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a class="phone" href="tel:0713835111"><i class="fas fa-phone" style="margin-right:8px"></i>071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.8">
+          <i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:8px"></i>Balangoda, Sri Lanka
+        </p>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px">
+          <i class="fas fa-clock" style="color:var(--gold);margin-right:8px"></i>Open Daily · By Appointment
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+      <p>Made with <span>♥</span> in Balangoda</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ ABOUT PAGE ══════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <span class="section-label" style="color:var(--gold-light)">✦ Our Story ✦</span>
+      <h1>About <em>Rasanjale</em></h1>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=90" alt="Salon" />
+        <div class="about-img-badge">
+          <span>5+</span>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-label">✦ Who We Are ✦</span>
+        <h2 class="section-title">Premium Beauty &<br><em>Bridal Experts</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-desc">
+          We provide premium beauty, cosmetic and bridal services with luxury care and professional expertise. Every client who walks through our doors is treated like royalty — because on your most special day, nothing less will do.
+        </p>
+        <p class="section-desc" style="margin-top:16px">
+          At Salon Rasanjale, we believe beauty is an art form. Our team of skilled professionals uses the finest products and techniques to transform your vision into breathtaking reality.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num">1.8K</div>
+            <div class="lbl">Followers</div>
+          </div>
+          <div class="stat">
+            <div class="num">261</div>
+            <div class="lbl">Following</div>
+          </div>
+          <div class="stat">
+            <div class="num">500+</div>
+            <div class="lbl">Brides Served</div>
+          </div>
+          <div class="stat">
+            <div class="num">100%</div>
+            <div class="lbl">Satisfaction</div>
+          </div>
+        </div>
+        <div class="about-meta">
+          <div class="meta-row"><i class="fas fa-tag"></i><span>Category: <strong>Beauty, Cosmetic & Personal Care</strong></span></div>
+          <div class="meta-row"><i class="fas fa-calendar"></i><span>Established: <strong>January 18, 2020</strong></span></div>
+          <div class="meta-row"><i class="fas fa-map-marker-alt"></i><span>Location: <strong>Balangoda, Sri Lanka</strong></span></div>
+          <div class="meta-row"><i class="fas fa-phone"></i><span>Contact: <strong>071 383 5111</strong></span></div>
+        </div>
+        <div class="social-links" style="margin-top:24px">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon located in the heart of Balangoda.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('bridal')">Bridal Packages</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a class="phone" href="tel:0713835111">071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5)">Balangoda, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ SERVICES PAGE ══════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <div>
+      <span class="section-label" style="color:var(--gold-light)">✦ What We Offer ✦</span>
+      <h1>Our <em>Services</em></h1>
+    </div>
+  </div>
+  <div class="services-body">
+    <div class="reveal">
+      <span class="section-label">✦ Premium Services ✦</span>
+      <h2 class="section-title">Crafted for <em>Beauty</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-desc">Every service at Salon Rasanjale is delivered with meticulous attention to detail, premium products, and the warmth of personalized care.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=85" alt="Bridal Makeup"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-crown"></i></div>
+          <h3>Bridal Makeup</h3>
+          <p>A timeless bridal look crafted to perfection. We work with your features to create a flawless, photograph-ready bridal transformation that lasts all day.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=85" alt="Airbrush Makeup"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-spray-can"></i></div>
+          <h3>Airbrush Makeup</h3>
+          <p>Ultra-fine mist application for a seamless, second-skin finish. Airbrush makeup is long-lasting, sweat-proof and perfect for Sri Lankan climates.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=90" alt="HD Makeup"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-star"></i></div>
+          <h3>HD Liquid Makeup</h3>
+          <p>High-definition liquid formulas that look incredible both in person and on camera. Ideal for modern brides who want that editorial, magazine-worthy look.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=85" alt="Bridal Hairstyle"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-cut"></i></div>
+          <h3>Bridal Hairstyle</h3>
+          <p>From romantic updos to flowing waves, our hairstylists craft the perfect bridal coiffure to complement your look and keep you picture-perfect all day.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=700&q=85" alt="Saree Draping"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+          <h3>Saree Draping</h3>
+          <p>Elegant, structured saree draping in traditional and contemporary styles. We ensure every fold is perfect and secure for your special occasion.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&q=85" alt="Jewellery Styling"/>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fas fa-gem"></i></div>
+          <h3>Jewellery Styling</h3>
+          <p>Expert jewellery curation and styling to perfectly complement your bridal ensemble. We help you choose and wear your pieces for maximum elegance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon in Balangoda.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('bridal')">Bridal Packages</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Book Now</h4>
+        <a class="phone" href="tel:0713835111">071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px">Balangoda, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ BRIDAL PACKAGES PAGE ══════════════════════════ -->
+<div class="page" id="page-bridal">
+  <div class="bridal-hero">
+    <div>
+      <span class="section-label" style="color:var(--gold-light)">✦ For Your Big Day ✦</span>
+      <h1>Bridal <em>Packages</em></h1>
+    </div>
+  </div>
+  <div class="bridal-body">
+    <div style="text-align:center; margin-bottom:60px" class="reveal">
+      <span class="section-label">✦ Signature Offering ✦</span>
+      <h2 class="section-title">The <em>Luxury</em> Bridal Experience</h2>
+      <div class="gold-line center"></div>
+      <p class="section-desc" style="margin:0 auto">Everything you need for the most beautiful day of your life, elegantly curated into one exclusive package.</p>
+    </div>
+    <div class="bridal-pkg reveal">
+      <div class="pkg-main">
+        <div class="pkg-header">
+          <h2>Luxury Bridal Package</h2>
+          <p>✦ Signature Collection ✦</p>
+        </div>
+        <div class="pkg-includes">
+          <h4>✦ Package Includes</h4>
+          <div class="pkg-item"><i class="fas fa-crown"></i> Premium Wedding Saree (Luxury Collection)</div>
+          <div class="pkg-item"><i class="fas fa-gem"></i> Jewellery Styling & Curation</div>
+          <div class="pkg-item"><i class="fas fa-spray-can"></i> Professional Airbrush Makeup</div>
+          <div class="pkg-item"><i class="fas fa-cut"></i> Bridal Hairstyle (Custom Design)</div>
+        </div>
+        <div class="pkg-free-title">✦ Complimentary Additions</div>
+        <div class="pkg-free-grid">
+          <div class="pkg-free-item"><i class="fas fa-star"></i> Gold Facial</div>
+          <div class="pkg-free-item"><i class="fas fa-leaf"></i> Deep Cleanup</div>
+          <div class="pkg-free-item"><i class="fas fa-tint"></i> Hydra Treatment</div>
+          <div class="pkg-free-item"><i class="fas fa-user-tie"></i> Normal Dressing for 01</div>
+        </div>
+        <div class="pkg-cta">
+          <a href="https://wa.me/94713835111" target="_blank">
+            <i class="fab fa-whatsapp" style="margin-right:10px"></i>Book This Package via WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="pkg-side">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=900&q=90" alt="Bridal Package"/>
+        </div>
+        <div class="pricing-card">
+          <h3>Package Starting Price</h3>
+          <div class="price"><sup>LKR</sup>  Custom</div>
+          <p>Price varies based on saree and jewellery selection. Contact us for a personalized quote.</p>
+          <a href="#" onclick="showPage('contact')">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+    <div class="why-us reveal">
+      <h2>Why Choose <em style="color:var(--gold);font-style:italic">Rasanjale?</em></h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-award"></i>
+          <h4>5+ Years Experience</h4>
+          <p>Trusted by hundreds of brides in Balangoda and beyond since 2020.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-palette"></i>
+          <h4>Premium Products</h4>
+          <p>We use only high-end, long-lasting cosmetics and treatments.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-heart"></i>
+          <h4>Personal Attention</h4>
+          <p>Every bride receives dedicated, one-on-one service tailored to her vision.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-camera"></i>
+          <h4>Camera Ready</h4>
+          <p>Results that look stunning both in person and across all photography.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon in Balangoda.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Book Now</h4>
+        <a class="phone" href="tel:0713835111">071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px">Balangoda, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ GALLERY PAGE ══════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="gallery-hero">
+    <div>
+      <span class="section-label" style="color:var(--gold-light)">✦ Our Portfolio ✦</span>
+      <h1>Beauty <em>Gallery</em></h1>
+    </div>
+  </div>
+  <div class="gallery-body">
+    <div class="reveal" style="margin-bottom:48px">
+      <span class="section-label">✦ Our Work ✦</span>
+      <h2 class="section-title">Moments of <em>Beauty</em></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+      <button class="filter-btn" onclick="filterGallery('bridal', this)">Bridal</button>
+      <button class="filter-btn" onclick="filterGallery('makeup', this)">Makeup</button>
+      <button class="filter-btn" onclick="filterGallery('hairstyle', this)">Hairstyle</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide" data-cat="bridal">
+        <img src="https://png.pngtree.com/thumb_back/fh260/background/20230614/pngtree-beautiful-wedding-couple-in-a-big-mirror-image_2909404.jpg" alt="Bridal 1"/>
+        <div class="gallery-overlay"><span>Elegant Bridal Look</span><div class="cat-tag">Bridal</div></div>
+      </div>
+      <div class="gallery-item" data-cat="makeup">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=90" alt="Makeup 1"/>
+        <div class="gallery-overlay"><span>Airbrush Perfection</span><div class="cat-tag">Makeup</div></div>
+      </div>
+      <div class="gallery-item" data-cat="hairstyle">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=90" alt="Hairstyle 1"/>
+        <div class="gallery-overlay"><span>Romantic Updo</span><div class="cat-tag">Hairstyle</div></div>
+      </div>
+      <div class="gallery-item" data-cat="bridal">
+        <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=700&q=90" alt="Bridal 2"/>
+        <div class="gallery-overlay"><span>Bridal Glow</span><div class="cat-tag">Bridal</div></div>
+      </div>
+      <div class="gallery-item" data-cat="makeup">
+        <img src="https://images.unsplash.com/photo-1560066984-138daaa0ad8a?w=700&q=90" alt="Makeup 2"/>
+        <div class="gallery-overlay"><span>HD Liquid Glam</span><div class="cat-tag">Makeup</div></div>
+      </div>
+      <div class="gallery-item wide" data-cat="hairstyle">
+        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=1100&q=90" alt="Hairstyle 2"/>
+        <div class="gallery-overlay"><span>Flowing Waves</span><div class="cat-tag">Hairstyle</div></div>
+      </div>
+      <div class="gallery-item" data-cat="bridal">
+        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=700&q=90" alt="Bridal 3"/>
+        <div class="gallery-overlay"><span>Saree Elegance</span><div class="cat-tag">Bridal</div></div>
+      </div>
+      <div class="gallery-item" data-cat="makeup">
+        <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=700&q=90" alt="Makeup 3"/>
+        <div class="gallery-overlay"><span>Flawless Finish</span><div class="cat-tag">Makeup</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon in Balangoda.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('bridal')">Bridal Packages</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Book Now</h4>
+        <a class="phone" href="tel:0713835111">071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px">Balangoda, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ CONTACT PAGE ══════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div>
+      <span class="section-label" style="color:var(--gold-light)">✦ Get In Touch ✦</span>
+      <h1>Contact <em>Us</em></h1>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div>
+          <span class="section-label">✦ Reach Us ✦</span>
+          <h2 class="section-title">Let's Talk <em>Beauty</em></h2>
+          <div class="gold-line"></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Call Us</h4>
+            <p><a href="tel:0713835111">071 383 5111</a></p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Location</h4>
+            <p>Balangoda, Sri Lanka</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Hours</h4>
+            <p>Open Daily · By Appointment</p>
+          </div>
+        </div>
+        <a href="https://wa.me/94713835111" target="_blank" class="wa-btn-card">
+          <i class="fab fa-whatsapp"></i>
+          Chat on WhatsApp
+        </a>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63472.06624305!2d80.65!3d6.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3df7b1a8c8acb%3A0x1c12b02a0ef8d8f3!2sBalangoda!5e0!3m2!1sen!2slk!4v1706000000000!5m2!1sen!2slk"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <h2>Book an Appointment</h2>
+        <p>Fill in the details below and we'll get back to you as soon as possible.</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="c-name" placeholder="Your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="c-phone" placeholder="07X XXX XXXX"/>
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select id="c-service">
+            <option value="">Select a service...</option>
+            <option>Bridal Makeup</option>
+            <option>Airbrush Makeup</option>
+            <option>HD Liquid Makeup</option>
+            <option>Bridal Hairstyle</option>
+            <option>Saree Draping</option>
+            <option>Jewellery Styling</option>
+            <option>Luxury Bridal Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="c-msg" placeholder="Tell us about your occasion, preferred date, etc."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          <i class="fas fa-paper-plane" style="margin-right:10px"></i>Send Message
+        </button>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle" style="color:var(--gold);font-size:2rem;display:block;margin-bottom:12px"></i>
+          Thank you! We'll contact you shortly. ✦
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Salon Rasanjale</div>
+        <div class="tagline">Beauty, Cosmetic & Personal Care</div>
+        <p>Premium bridal and beauty salon located in the heart of Balangoda. Serving brides and beauty lovers since 2020.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/94713835111" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('bridal')">Bridal Packages</a></li>
+          <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a class="phone" href="tel:0713835111"><i class="fas fa-phone" style="margin-right:8px"></i>071 383 5111</a>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px">Balangoda, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Salon Rasanjale Balangoda</span>. All rights reserved.</p>
+      <p>Made with <span>♥</span> in Balangoda</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══ WHATSAPP FLOAT ══ -->
+<a href="https://wa.me/94713835111" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelector('#page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.querySelector('#nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initReveal();
+}
+
+// ── STICKY NAV ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── GALLERY FILTER ──
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+      item.style.opacity = '0';
+      setTimeout(() => { item.style.transition = 'opacity 0.4s'; item.style.opacity = '1'; }, 10);
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+}
+initReveal();
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+  document.querySelector('.contact-form-wrap form-submit') && null;
+  document.querySelector('.form-submit').style.display = 'none';
+  const groups = document.querySelectorAll('.form-group');
+  groups.forEach(g => g.style.display = 'none');
+  document.getElementById('formSuccess').style.display = 'block';
+  setTimeout(() => {
+    groups.forEach(g => { g.style.display = ''; });
+    document.querySelector('.form-submit').style.display = '';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('c-name').value = '';
+    document.getElementById('c-phone').value = '';
+    document.getElementById('c-service').value = '';
+    document.getElementById('c-msg').value = '';
+  }, 4000);
+}
+
+// ── RE-INIT REVEAL ON PAGE SWITCH ──
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => setTimeout(initReveal, 100));
+});
+</script>
+</body>
+</html>
